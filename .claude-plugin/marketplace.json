@@ -1,0 +1,12 @@
+{
+  "name": "fai-team",
+  "description": "Marketplace del equipo de agentes FAI.",
+  "owner": { "name": "FAI contributors" },
+  "plugins": [
+    {
+      "name": "fai",
+      "source": "./",
+      "description": "Equipo de agentes para Angular y Spring Boot."
+    }
+  ]
+}

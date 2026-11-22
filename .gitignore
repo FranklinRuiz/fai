@@ -1,0 +1,16 @@
+# Configuración local de Claude Code
+.claude/settings.local.json
+CLAUDE.local.md
+
+# Secretos
+.env
+.env.*
+*.pem
+*.key
+
+# Grafo local opcional
+graphify-out/
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
