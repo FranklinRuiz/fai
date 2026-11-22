@@ -252,12 +252,6 @@ Tu código y tu carpeta `docs/` no se modifican.
 
 Las contribuciones son bienvenidas. Lee la [guía de contribución](CONTRIBUTING.md).
 
-## Créditos
-
-La idea inicial de repartir el trabajo entre modelos se inspira en [este video de SUBPROCESO](https://www.tiktok.com/@subproceso/video/7710014302094118145). FAI es una implementación propia, con su arquitectura, agentes y estándares.
-
-FAI es un proyecto comunitario independiente. No está afiliado a Anthropic, Google, Broadcom ni Oracle, ni cuenta con su respaldo. Claude, Angular, Spring y Java son marcas de sus respectivos titulares.
-
 ## Licencia
 
 [MIT](LICENSE)
