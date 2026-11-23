@@ -31,6 +31,6 @@ No implementes nada. Entrega un resumen con:
 - Decisiones tomadas y supuestos.
 - Riesgos y preguntas pendientes.
 
-Después, evalúa si hay decisiones de arquitectura según las reglas del equipo. Si las hay, consulta a `fai:arquitecto` en modo `proponer` y presenta sus opciones y recomendación para que la persona decida.
+Después, evalúa si hay decisiones de arquitectura según las reglas del equipo. Si las hay, consulta a `fai:arquitecto` en modo `proponer`, presenta su propuesta completa y detente hasta que la persona elija continuar, ajustar u otro camino.
 
-Con esas decisiones, propón el plan por fases, indicando qué requisitos cubre cada una.
+Con esa decisión, o si no hay decisiones de arquitectura, propón el plan por fases, indicando qué requisitos cubre cada una.

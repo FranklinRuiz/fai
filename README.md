@@ -96,6 +96,7 @@ fai/
     ├── idea/                  # comando /fai:idea
     ├── liderar/               # comando /fai:liderar
     ├── equipo/                # reglas internas del equipo
+    ├── calidad/               # reglas para corregir, probar y reintentar
     ├── estandares-angular/
     └── estandares-spring/
 ```
@@ -142,7 +143,7 @@ Activa el modo plan con `Shift+Tab` y describe tu idea:
 ```
 
 1. Responde las preguntas, que llegan de una en una.
-2. Si hay decisiones importantes, elige entre las opciones del arquitecto.
+2. Si hay decisiones importantes, el arquitecto te recomienda la mejor opción, explica cómo se hará, qué implica y qué otros caminos existen. Tú eliges **continuar**, **ajustar** u **otro camino**.
 3. Revisa y aprueba el plan.
 4. Ejecútalo:
 
@@ -155,7 +156,9 @@ También puedes avanzar por partes con `/fai:liderar solo la fase 1`.
 ```mermaid
 flowchart TD
     A["/fai:idea"] --> B{¿Decisión de arquitectura?}
-    B -- Sí --> C[arquitecto propone] --> D[Tú eliges] --> E[Opus arma el plan]
+    B -- Sí --> C[arquitecto recomienda y explica] --> D{¿Cómo sigues?}
+    D -- Ajustar u otro camino --> C
+    D -- Continuar --> E[Opus arma el plan]
     B -- No --> E
     E --> F{¿Apruebas?}
     F -- No --> E
@@ -190,10 +193,13 @@ Cuando dos objetivos chocan, se aplica este orden:
 2. Performance.
 3. Código limpio.
 
+Además, los desarrolladores y el revisor aplican cinco reglas de calidad: corregir la causa raíz, escribir la prueba primero en bugs y reglas de negocio, mantener pruebas honestas, hacer idempotentes las operaciones con reintentos y cuestionar la premisa tras dos intentos fallidos.
+
 Para adaptar FAI a tu equipo, haz un fork, edita estos archivos e instala el plugin desde tu repositorio:
 
 - `skills/estandares-angular/SKILL.md`
 - `skills/estandares-spring/SKILL.md`
+- `skills/calidad/SKILL.md`
 - `skills/equipo/SKILL.md`
 
 ## Proyectos grandes: grafo opcional

@@ -5,7 +5,7 @@ argument-hint: "[plan o fase opcional]"
 disable-model-invocation: true
 ---
 
-Antes de continuar, carga con la herramienta Skill la skill `fai:equipo` y aplícala como las reglas del equipo durante esta tarea.
+Antes de continuar, carga con la herramienta Skill las skills `fai:equipo` y `fai:calidad`, y aplícalas como las reglas del equipo durante esta tarea.
 
 Actúa como líder del proyecto. Respondes por la calidad, las buenas prácticas de código y la seguridad.
 

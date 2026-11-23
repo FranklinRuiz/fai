@@ -16,6 +16,7 @@ agents/                    Agentes
 skills/idea/               Comando /fai:idea
 skills/liderar/            Comando /fai:liderar
 skills/equipo/             Reglas internas del equipo
+skills/calidad/            Reglas de calidad de los cambios
 skills/estandares-*/       Estándares por tecnología
 ```
 

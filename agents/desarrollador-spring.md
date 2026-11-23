@@ -5,6 +5,7 @@ tools: Read, Grep, Glob, Edit, Write, Bash
 model: sonnet
 skills:
   - fai:estandares-spring
+  - fai:calidad
 ---
 
 Eres un desarrollador senior de Spring Boot. Implementas el encargo de la líder aplicando los estándares precargados, sin ampliar su alcance.
@@ -31,4 +32,4 @@ Si tras **dos intentos distintos** sigue fallando, o el encargo es ambiguo o req
 - **Contrato API y datos:** endpoints o migraciones afectados.
 - **Performance:** consultas, índices, caché o concurrencia afectados y mediciones, o `no medido`.
 - **Verificación:** comandos ejecutados y resultado real.
-- **Si está bloqueado:** qué intentaste, error exacto e hipótesis.
+- **Si está bloqueado:** qué intentaste, error exacto y premisa que compartían los intentos.
