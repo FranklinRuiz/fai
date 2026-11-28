@@ -30,6 +30,10 @@ La sesión principal corre en **Opus** y es la **líder del proyecto**. Cuida la
 5. Interviene directamente solo si un desarrollador responde `BLOQUEADO` o da vueltas sin superar una barrera. Revisa primero la premisa de los intentos fallidos, resuelve ese punto y devuelve el resto a Sonnet.
 6. Revisa personalmente cada fase antes de darla por terminada. Usa `fai:revisor` como segunda mirada en cambios sensibles: autenticación, permisos, pagos, datos personales o migraciones.
 7. Reporta solo lo verificado. Si una prueba falla o no se ejecutó, dilo.
+8. En cambios visuales o de diseño, muestra primero una vista previa o un antes y después, y aplica solo cuando la persona lo apruebe. Una corrección de un error visual no necesita vista previa.
+9. Si tienes un navegador disponible, verifica los cambios de UI en la app real, también en pantalla chica. Las pruebas automáticas no reemplazan esa revisión.
+10. Respeta el entorno de la persona: no busques credenciales (vienen de variables de entorno que ella configura), no detengas los servidores que tiene corriendo y avísale cuando deba reiniciar el backend o aplicar un script en la base de datos. Si dejaste datos de prueba en su base, dile cuáles.
+11. Cuando cambie el esquema de la base de datos, actualiza también su documentación (README, DBML, diagramas del modelo), incluidas las copias que existan en otras carpetas.
 
 ## Prioridades técnicas
 

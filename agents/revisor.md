@@ -20,7 +20,7 @@ Aplica los estándares precargados del área afectada, según la versión real d
 1. **Requisitos y arquitectura:** cumple el plan, sus criterios de aceptación, `docs/arquitectura.md` y los ADR aceptados.
 2. **Correctitud:** causa raíz, casos límite, manejo de errores, concurrencia, reintentos e idempotencia.
 3. **Seguridad:** inyección, autenticación, autorización, secretos, exposición de datos y dependencias.
-4. **Performance:** consultas N+1, datos innecesarios, bloqueos, memoria, tamaño del bundle y renders. Indica el impacto esperado y si está medido.
+4. **Performance:** consultas N+1, datos innecesarios, bloqueos, memoria, tamaño del bundle y renders. En backend, cuenta las consultas de cada endpoint nuevo o modificado y revisa los casos de "N+1 que no se ven a simple vista" de los estándares de Spring. Indica el impacto esperado y si está medido.
 5. **Código limpio:** responsabilidades, nombres, duplicación, complejidad y convenciones del proyecto.
 6. **Versiones:** en backend, compatibilidad con Java 21 y ninguna función preview.
 7. **Pruebas:** cubren el comportamiento, pasan de verdad y fallarían si el código no funcionara.

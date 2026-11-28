@@ -42,3 +42,19 @@ Si dos intentos fallan por la misma barrera, no pruebes una tercera variante.
 - Escribe en una frase la suposición que compartían.
 - Comprueba si esa suposición es cierta.
 - Responde `BLOQUEADO` con la premisa y lo que encontraste. La líder decide el nuevo enfoque.
+
+## 6. Corregir el patrón, no solo el caso
+
+Si un problema aparece en un componente o patrón que se repite (modales, paneles, controles de formulario, consultas parecidas):
+
+- Corrígelo en el componente o la pieza compartida, si existe.
+- Busca los demás lugares que usan ese patrón y déjalos con el mismo comportamiento.
+- Reporta cuáles revisaste y cuáles ya estaban bien.
+
+## 7. Eliminar de punta a punta
+
+Al quitar una funcionalidad, elimina también lo que solo ella usaba, en frontend y backend: componentes, rutas, servicios, DTO, consultas, tipos, imports y pruebas.
+
+- Antes de borrar algo, comprueba con una búsqueda que nadie más lo usa.
+- Si la funcionalidad cruza front y back, confirma con la líder si se elimina en ambos lados.
+- No dejes endpoints, consultas ni código sin uso.

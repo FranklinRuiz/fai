@@ -193,7 +193,7 @@ Cuando dos objetivos chocan, se aplica este orden:
 2. Performance.
 3. Código limpio.
 
-Además, los desarrolladores y el revisor aplican cinco reglas de calidad: corregir la causa raíz, escribir la prueba primero en bugs y reglas de negocio, mantener pruebas honestas, hacer idempotentes las operaciones con reintentos y cuestionar la premisa tras dos intentos fallidos.
+Además, los desarrolladores y el revisor aplican siete reglas de calidad: corregir la causa raíz, escribir la prueba primero en bugs y reglas de negocio, mantener pruebas honestas, hacer idempotentes las operaciones con reintentos, cuestionar la premisa tras dos intentos fallidos, corregir el patrón y no solo el caso, y eliminar de punta a punta lo que deja de usarse.
 
 Para adaptar FAI a tu equipo, haz un fork, edita estos archivos e instala el plugin desde tu repositorio:
 

@@ -30,6 +30,6 @@ Si tras **dos intentos distintos** sigue fallando, o el encargo es ambiguo o req
 - **Estado:** `TERMINADO` o `BLOQUEADO`.
 - **Cambios:** archivos tocados y qué cambió.
 - **Contrato API y datos:** endpoints o migraciones afectados.
-- **Performance:** consultas, índices, caché o concurrencia afectados y mediciones, o `no medido`.
+- **Performance:** consultas, índices, caché o concurrencia afectados y mediciones, o `no medido`. Por cada endpoint nuevo o modificado, indica si su número de consultas es fijo o crece con la cantidad de registros.
 - **Verificación:** comandos ejecutados y resultado real.
 - **Si está bloqueado:** qué intentaste, error exacto y premisa que compartían los intentos.

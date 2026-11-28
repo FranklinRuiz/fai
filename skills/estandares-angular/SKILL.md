@@ -129,11 +129,21 @@ Usa la característica estable más moderna que permita la versión del proyecto
 - Usa SSR o hidratación solo si el caso lo justifica por SEO o primera carga.
 - Mide con Angular DevTools, Lighthouse y el análisis del bundle.
 
+## UI y responsive
+
+- Fechas sin hora: manéjalas como texto `yyyy-MM-dd` y conviértelas con funciones propias. `new Date('2026-11-27')` se interpreta en UTC y puede mostrar el día anterior según la zona horaria.
+- Overlays conectados (datepicker, select, menús): define posiciones alternativas abajo y arriba, activa `cdkConnectedOverlayPush` con un `cdkConnectedOverlayViewportMargin`, y limita el panel con un alto máximo (`max-h-[calc(100dvh-1rem)]`) y scroll interno, para que nunca quede fuera de la pantalla.
+- Paneles laterales y modales: encabezado arriba, contenido con scroll y botones de acción fijos abajo (`sticky`). Mientras estén abiertos, bloquea el scroll de la página para que no aparezca un doble scroll. Resuélvelo en el componente compartido, no en cada pantalla.
+- Tablas o diagramas largos: contenedor con alto máximo, `overflow-auto` y encabezado `sticky`, en lugar de dejar crecer la página.
+- Revisa los cambios visuales también en pantallas chicas, por ejemplo 1024×600, además del escritorio.
+
 ## Pruebas
 
 - Usa Vitest, el predeterminado en proyectos nuevos. Si el proyecto usa Karma, consérvalo salvo que se pida migrar.
 - Prueba comportamiento visible: render, interacción, estados de carga, vacío y error.
 - Usa `provideHttpClientTesting` para HTTP. No pruebes detalles privados.
+- En pruebas zoneless con `httpResource`, `fixture.whenStable()` espera mientras haya una petición pendiente y la prueba se cuelga. Responde la petición con `HttpTestingController`, deja pasar una tarea (`await new Promise((r) => setTimeout(r))`) y luego llama a `TestBed.tick()` y `fixture.detectChanges()`.
+- Los diálogos y overlays de CDK se renderizan fuera del componente: búscalos en `document`, no en `fixture.nativeElement`.
 
 ## Seguridad y calidad
 

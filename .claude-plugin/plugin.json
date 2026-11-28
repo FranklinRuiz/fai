@@ -1,7 +1,7 @@
 {
   "name": "fai",
   "displayName": "FAI",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Equipo de agentes para Angular y Spring Boot: Opus decide, Sonnet implementa y Haiku explora.",
   "author": { "name": "FAI contributors" },
   "license": "MIT",

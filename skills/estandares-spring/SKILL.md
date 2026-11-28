@@ -93,6 +93,22 @@ Usa la característica estable más moderna que permita la versión de Java del 
 - Configura `spring.jpa.open-in-view=false`.
 - Evita N+1 con proyecciones, `@EntityGraph` o consultas específicas. Pagina las listas.
 - Versiona el esquema con Flyway o Liquibase. En producción, `ddl-auto` debe ser `validate` o `none`.
+- Si el proyecto no usa Flyway ni Liquibase y versiona scripts SQL a mano, escribe cada cambio como un script idempotente con fecha en el nombre (por ejemplo `AAAA-MM-DD_NNN_descripcion.sql`). Con `ddl-auto: validate`, la entidad y el script van en el mismo cambio, y avisa a la persona que debe aplicarlo antes de reiniciar.
+
+### N+1 que no se ven a simple vista
+
+Revisa cada endpoint nuevo o modificado contando sus consultas: deben ser fijas, sin importar cuántos registros haya. Estos casos generan una consulta por fila aunque el código parezca correcto:
+
+| Caso | Qué pasa | Solución |
+|---|---|---|
+| `save()` de una entidad con clave compuesta o ID asignado | Spring Data hace `merge`: un SELECT antes de cada INSERT | Implementa `Persistable<ID>` con `isNew()` basado en un `@Transient` que se marca en `@PostLoad` y `@PostPersist` |
+| `deleteAllById` o `deleteAll(entidades)` | Un SELECT y un DELETE por registro | `@Modifying` con `DELETE ... WHERE ... IN :ids` |
+| Buscar o crear dentro de un bucle (`findByX(...).orElseGet(save)`) | Una consulta por elemento | Carga todos con un solo `IN`, arma un mapa en memoria y crea solo los que falten |
+| Cargar hijos por cada padre de una página | Una consulta por padre | Una consulta con `IN` de los IDs de la página y agrupa en memoria |
+| Listas `IN` muy grandes | El motor rechaza la consulta (SQL Server acepta hasta 2100 parámetros) | Parte los IDs en lotes, por ejemplo de 1000 |
+
+- Activa `hibernate.jdbc.batch_size` (por ejemplo 50), `order_inserts` y `order_updates` para agrupar escrituras. Ten en cuenta que con IDs `IDENTITY` Hibernate no puede agrupar los INSERT de esa entidad.
+- Para modelos de lectura que cruzan tablas, prefiere JPQL con joins entre entidades y proyecciones por interfaz en lugar de cargar entidades y navegar sus relaciones.
 
 ## Prioridades
 

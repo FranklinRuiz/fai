@@ -38,3 +38,9 @@ Si el plan incluye decisiones de arquitectura aprobadas y aún no registradas, i
 Si aparece un cambio estructural o una contradicción con una decisión aceptada, detén esa parte y consulta a `fai:arquitecto` en modo `proponer`.
 
 Detente y pregunta si aparece una decisión de producto, un cambio de alcance o una acción destructiva o externa. No hagas commit, push ni despliegues sin autorización expresa.
+
+## Al cerrar
+
+1. Si el trabajo tocó varios repositorios (por ejemplo, front y back en carpetas separadas), revisa `git status` en cada uno.
+2. Avisa de lo que no debería entrar en el commit o merece una decisión: artefactos de build, copias sueltas de scripts, archivos agregados al índice y luego borrados, o cambios que no hizo el equipo.
+3. Si la persona lo pide, entrega un mensaje de commit por repositorio, en el formato que ya usa ese repositorio.
